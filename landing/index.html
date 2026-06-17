@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data 6 · Introduction to Computational Thinking with Data · Schedule</title>
+  <link rel="icon" type="image/png" href="./data6.png">
+  <script id="jupyter-config-data" type="application/json" data-jupyter-lite-root=".">
+    {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fbf5f1;
+      --card: #fff;
+      --text: #33211a;
+      --muted: #7a6055;
+      --accent: #b03f22;
+      --accent-hover: #8f3219;
+      --gold: #f59a3c;
+      --border: rgba(120, 60, 40, 0.14);
+      --row-alt: rgba(210, 80, 47, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1310;
+        --card: #241a16;
+        --text: #f2e8e3;
+        --muted: #b89c90;
+        --accent: #f0917d;
+        --accent-hover: #f6b3a4;
+        --gold: #f59a3c;
+        --border: rgba(242, 232, 227, 0.12);
+        --row-alt: rgba(240, 145, 125, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hero {
+      background: linear-gradient(135deg, #9e3a1f 0%, #c14a28 55%, #e07a5f 100%);
+      color: #fff;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .hero-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+    .hero-inner.hero-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem 2rem;
+    }
+    .hero-copy {
+      flex: 1 1 18rem;
+      min-width: 0;
+    }
+    .hero-brand {
+      flex: 0 0 auto;
+    }
+    .hero-brand img {
+      display: block;
+      max-width: min(240px, 100%);
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero .tagline {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 40rem;
+      margin: 0 0 1.25rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .hero a.btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--gold);
+      color: #3a1f12;
+      border: 1px solid rgba(58, 31, 18, 0.35);
+    }
+    .hero a.btn:hover { filter: brightness(1.05); }
+    .hero a.btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .hero a.btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .hero-links {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      opacity: 0.96;
+    }
+    .hero-links a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .intro strong { color: var(--text); }
+    .adopt {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      background: var(--row-alt);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .adopt p { margin: 0; color: var(--text); }
+    .adopt a.adopt-btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .adopt a.adopt-btn:hover { background: var(--accent-hover); }
+    .schedule-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    table.schedule {
+      width: 100%;
+      min-width: 58rem;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .schedule th,
+    .schedule td {
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule thead th {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      font-weight: 600;
+      z-index: 1;
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .schedule tbody tr.wk-alt td:not(.week) { background: var(--row-alt); }
+    .schedule td.week {
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(176, 63, 34, 0.09);
+    }
+    .schedule td.num { text-align: center; color: var(--muted); }
+    .schedule a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .schedule a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); }
+    .holiday { font-style: italic; color: var(--muted); }
+    .quiz { font-weight: 600; color: var(--text); }
+    caption {
+      caption-side: top;
+      text-align: left;
+      padding: 1rem 1rem 0.75rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    footer.site {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+    footer.site a { color: var(--accent); }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner hero-layout">
+      <div class="hero-copy">
+        <h1>Data 6: Introduction to Computational Thinking with Data Science and Society</h1>
+        <p class="tagline">
+          A 14-week schedule of lecture slides, demo notebooks, readings, discussions, and assignments
+          for <a href="https://github.com/dubois-ctds/data6-xeus-lite" style="color: inherit;">Data 6</a>.
+          Open any linked notebook here in your browser—no installation required.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="./lab/index.html">Open notebooks</a>
+          <a class="btn btn-outline" href="./lab/index.html?path=README.md">Course overview</a>
+        </div>
+        <p class="hero-links">
+          Course notes (free online):
+          <a href="https://data6.org/notes/">data6.org/notes</a>
+        </p>
+      </div>
+      <div class="hero-brand">
+        <img src="./data6.png" width="280" height="280" alt="Data 6">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>
+        <strong>How to use this page:</strong> Open the <em>slides</em> and <em>demo notebook</em> for each lecture,
+        read the linked <em>notes</em>, and use the <em>assignments</em> column for labs, homework, projects, and
+        discussion materials. Quizzes are taken in class and shown as plain text. Your instructor's syllabus is the
+        final word on what to submit and when; term-specific dates are not listed here.
+      </p>
+    </div>
+
+    <div class="adopt">
+      <p><strong>Instructor?</strong> Ready to adopt Data 6 for your course?</p>
+      <a class="adopt-btn" href="https://ds-modules.github.io/open-data-science-courses/adoption-courses/data6/intro/" target="_blank" rel="noopener noreferrer">View the adoption guide</a>
+    </div>
+
+    <div class="schedule-wrap">
+      <table class="schedule">
+        <caption>Weekly schedule</caption>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col">#</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Slides</th>
+            <th scope="col">Demo</th>
+            <th scope="col">Reading</th>
+            <th scope="col">Assignments</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Week 1 -->
+          <tr>
+            <td class="week">Week 1 · Intro Notebooks</td>
+            <td class="num">1</td>
+            <td>Introduction</td>
+            <td><a href="https://docs.google.com/presentation/d/1cQAUkF9XblxSjKuidnEt93CAZmVIiWTSJOFRx83rcl0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec01/lec01.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/01-intro/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td>
+              <a href="./lab/index.html?path=lab/lab01/lab01.ipynb">Lab 01 · Using Jupyter Notebooks</a><br>
+              Discussion 1:
+              <a href="https://docs.google.com/presentation/d/12vNI04npY9luHMFVcZOi8h8eBhttI2Y7DR1v1MevfmY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a> ·
+              <a href="https://drive.google.com/file/d/1e_mJqWSzu7rieQC6Fs4pGwb23WafLkRP/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+
+          <!-- Week 2 -->
+          <tr class="wk-alt">
+            <td class="week">Week 2 · Computation of Rates, Python Names</td>
+            <td class="num">2</td>
+            <td>Computation of Rates &amp; Data Types</td>
+            <td><a href="https://docs.google.com/presentation/d/1nm_m2966No93UqcA3sfkR6kucxvUmCc4ifcXVRMPa1g/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec02/lec02.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/02-datatypes/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td>
+              <a href="./lab/index.html?path=lab/lab02/lab02.ipynb">Lab 02 · Python Names</a><br>
+              <a href="./lab/index.html?path=hw/hw01/hw01.ipynb">Homework 1 · Intro to Python &amp; Jupyter</a><br>
+              Discussion 2:
+              <a href="https://docs.google.com/presentation/d/1YFm8i3JEPpbl7O6KZ3QUlYd4SkOlXy2BmS-ieTICtyU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a> ·
+              <a href="https://drive.google.com/file/d/1xj6WjNn1J2qtvQCw9IZDv7p-Lupmr7b-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+
+          <!-- Week 3 -->
+          <tr>
+            <td class="week" rowspan="2">Week 3 · Arrays and Tables</td>
+            <td class="num">3</td>
+            <td>Arrays</td>
+            <td><a href="https://docs.google.com/presentation/d/1fltLD2CaeWUweLsXjP9lnfArmHiBrKly46h2Wa3JYNE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec03/lec03.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/03-arrays/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab03/lab03.ipynb">Lab 03 · Print, Arrays, and Tables</a><br>
+              <a href="./lab/index.html?path=hw/hw02/hw02.ipynb">Homework 2 · Arrays and Table Fundamentals</a><br>
+              Discussion 3:
+              <a href="https://docs.google.com/presentation/d/1TLlraZCW9_HoWSlLDsibYICizUeyZuJm0_nJuxRO0IY/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Slides</a> ·
+              <a href="https://drive.google.com/file/d/1tx50K_dRv2PAfqvbZo2cfTEclY5HgmfP/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td>Tables</td>
+            <td><a href="https://docs.google.com/presentation/d/1q7pltNgHy1Pr-COXFLXQ-kVvEfw3ZqdYgLXy-ylh0Eg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec04/lec04.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/04-tables/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 4 -->
+          <tr class="wk-alt">
+            <td class="week" rowspan="2">Week 4 · Variables</td>
+            <td class="num">5</td>
+            <td>Variables</td>
+            <td><a href="https://docs.google.com/presentation/d/1gJEBxHTz9TXJMWANn5eH01_o0HZ9rTJG6yASWx0TrJg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td><a href="https://data6.org/notes/05-variables/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab04/lab04.pdf">Lab 04 · SF Food Safety (PDF)</a><br>
+              <span class="muted">Discussion 4 · Quiz 1 Review</span>
+            </td>
+          </tr>
+          <tr class="wk-alt">
+            <td class="num">6</td>
+            <td>Variables II</td>
+            <td><a href="https://docs.google.com/presentation/d/1WxC8Rdh-jhuu1RQ8mZINc67VNIN5vVfY4AbbPJUpa3w/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td><a href="https://data6.org/notes/06-variables-ii/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 5 -->
+          <tr>
+            <td class="week">Week 5 · Quiz, Visualizations</td>
+            <td class="num">7</td>
+            <td>Visualizations</td>
+            <td><a href="https://docs.google.com/presentation/d/1kHypBMRJ_HCOeC543VrwRDQnQI0_oogieRPN6GSlUHw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec07/lec07.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/07-visualizations/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td>
+              <span class="quiz">Quiz 1 · Rates, Variables, and Tables</span><br>
+              <a href="./lab/index.html?path=lab/lab05/lab05.ipynb">Lab 05 · Visualization</a><br>
+              Discussion 5:
+              <a href="https://drive.google.com/file/d/13-NE36RB30Ouku0okuNaLTjheFkMN2b5/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+
+          <!-- Week 6 -->
+          <tr class="wk-alt">
+            <td class="week" rowspan="2">Week 6 · Distributions and Spread</td>
+            <td class="num">8</td>
+            <td>Histograms</td>
+            <td><a href="https://docs.google.com/presentation/d/1vbM8x18k9J-NhwY76yQf-bV70Ev2Lddg_NJfRURhJeA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec08/lec08.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/08-histograms/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab06/lab06.ipynb">Lab 06 · Histograms and Summary Statistics</a><br>
+              <a href="./lab/index.html?path=hw/hw03/hw03.ipynb">Homework 3 · Data Visualization</a><br>
+              Discussion 6:
+              <a href="https://drive.google.com/file/d/1sciPOXYL70LGHaV9ahBX4Qy3GtM4osXw/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr class="wk-alt">
+            <td class="num">9</td>
+            <td>Summary Statistics</td>
+            <td><a href="https://docs.google.com/presentation/d/19heoEFT4o65jGiWT0kUhDIZQke_xOw7h1uK0PrnVkc4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec09/lec09.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/09-summary-statistics/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 7 -->
+          <tr>
+            <td class="week" rowspan="2">Week 7 · Advanced Table Methods I</td>
+            <td class="num">10</td>
+            <td>Boolean Predicates</td>
+            <td><a href="https://docs.google.com/presentation/d/1wiRmTM2Niuo9wpfOtMaGSAJM_iM5dUY3kmORd2ZivTM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec10/lec10.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/10-boolean-predicates/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=project/project1/project1.ipynb">Project 1 · Education, Admissions, and Simpson's Paradox</a><br>
+              <span class="muted">Lab 7 · Quiz 2 Review Session (in class)</span><br>
+              Discussion 7:
+              <a href="https://drive.google.com/file/d/1Hj0Z3cN_nZssWqv7wGmia6F8paVq41Df/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="num">11</td>
+            <td>Grouping</td>
+            <td><a href="https://docs.google.com/presentation/d/1BKyIvCGRb4AqQaQKvq4DAVoQyEqQN4dMETe_o2NbYnM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec11/lec11.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/11-group/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 8 -->
+          <tr class="wk-alt">
+            <td class="week">Week 8 · Advanced Table Methods II</td>
+            <td class="num">12</td>
+            <td>Pivots and Joins</td>
+            <td><a href="https://docs.google.com/presentation/d/12uM_z5LoJopyiBLsIHm4YIvidsQpa8DhloVcDfbAf6w/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec12/lec12.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/12-pivot-join/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td>
+              <span class="quiz">Quiz 2 · Visualizations and Distributions</span><br>
+              <a href="./lab/index.html?path=lab/lab08/lab08.ipynb">Lab 08 · Grouping, Pivoting and Joining</a><br>
+              Discussion 8:
+              <a href="https://drive.google.com/file/d/1XowTTSHhe1NZP51OHVPtbs3S2zHLhWIE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+
+          <!-- Week 9 -->
+          <tr>
+            <td class="week" rowspan="2">Week 9 · Functions and Control 1</td>
+            <td class="num">13</td>
+            <td>Functions</td>
+            <td><a href="https://docs.google.com/presentation/d/1u7bLPQVLlUIIyXsOtSqb7RSTKRkmaNF1Ev_69zjLL-M/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec13/lec13.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/13-functions/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab09/lab09.ipynb">Lab 09 · Functions and Conditionals</a><br>
+              <a href="./lab/index.html?path=hw/hw04/hw04.ipynb">Homework 4 · Functions and Conditionals</a><br>
+              Discussion 9:
+              <a href="https://drive.google.com/file/d/1xTMRE29rj413pwSFziV2h2DvQE11Y1jN/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="num">14</td>
+            <td>Conditionals</td>
+            <td><a href="https://docs.google.com/presentation/d/1cnDJYiyBhDXneXYv7MT3qUnAPapOC506sh2e8FvCp8M/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec14/lec14.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/14-conditionals/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 10 -->
+          <tr class="wk-alt">
+            <td class="week" rowspan="2">Week 10 · Functions and Control 2</td>
+            <td class="num">15</td>
+            <td>Iteration</td>
+            <td><a href="https://docs.google.com/presentation/d/1_IYd0AyntT8AkXhw9hfYBw3MdUPl4XUoAihZ8tJ04Fc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec15/lec15.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/15-iteration/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab10/lab10.ipynb">Lab 10 · Iterations</a><br>
+              <a href="./lab/index.html?path=hw/hw05/hw05.ipynb">Homework 5 · Functions, Algorithms, and Measurements</a><br>
+              Discussion 10:
+              <a href="https://drive.google.com/file/d/1v_ADN4wzu6r0ch_ElHfRN9Lo1zuqjQgU/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr class="wk-alt">
+            <td class="num">16</td>
+            <td>Measurements</td>
+            <td><a href="https://docs.google.com/presentation/d/13mJmUvWdBpJS9NYmK-mniefU7sikqWtIQIUGGPq3xcI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec16/lec16.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/16-measurements/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 11 -->
+          <tr>
+            <td class="week" rowspan="2">Week 11 · Measurements and Algorithms</td>
+            <td class="num">17</td>
+            <td>Dictionaries</td>
+            <td><a href="https://docs.google.com/presentation/d/1qqNFJSMPfvBv3-6Zm_uIl40W09Gu4RFEQV73zaw30CE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec17/lec17.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/17-dictionaries/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab11/lab11.ipynb">Lab 11 · Dictionaries</a><br>
+              Discussion 11 · Quiz 3 Review
+              (<a href="https://pythontutor.com/render.html#mode=edit" target="_blank" rel="noopener noreferrer">Python Tutor</a>)
+            </td>
+          </tr>
+          <tr>
+            <td class="num">18</td>
+            <td>HTML</td>
+            <td><a href="https://docs.google.com/presentation/d/1QN797mY5R416s9UqESBnDNDGDHstWDNkqS-vhr3PUrQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td><a href="./lab/index.html?path=lectures/lec18/lec18.ipynb">Demo</a></td>
+            <td><a href="https://data6.org/notes/18-html/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 12 -->
+          <tr class="wk-alt">
+            <td class="week">Week 12 · Quiz, Files, and Dictionaries</td>
+            <td class="num">—</td>
+            <td class="muted">Quiz week</td>
+            <td class="muted">—</td>
+            <td class="muted">—</td>
+            <td class="muted">—</td>
+            <td>
+              <span class="quiz">Quiz 3 · Functions and Control</span><br>
+              <a href="./lab/index.html?path=project/project2/project2.ipynb">Project 2 · Wikipedia and Genius</a><br>
+              <a href="./lab/index.html?path=lab/lab12/lab12.ipynb">Lab 12 · BeautifulSoup</a>
+            </td>
+          </tr>
+
+          <!-- Week 13 -->
+          <tr>
+            <td class="week" rowspan="2">Week 13 · Computational Social Science</td>
+            <td class="num">19</td>
+            <td>CSS</td>
+            <td><a href="https://docs.google.com/presentation/d/1UmkNWQJdoEzsiM7H2DrkV9ghUkiaiN1o733bDC4uaYE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td><a href="https://data6.org/notes/19-css/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <a href="./lab/index.html?path=lab/lab13/lab13.ipynb">Lab 13 · APIs, Prompt Engineering</a><br>
+              <span class="muted">Discussion 13 · Impact of LLMs</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="num">20</td>
+            <td>Web Coding</td>
+            <td><a href="https://docs.google.com/presentation/d/1-ljp0mvgDFZYQgh5gkuSMl6oYSKxHZUwiB-nGoG4EPs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td><a href="https://data6.org/notes/20-coding/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+          </tr>
+
+          <!-- Week 14 -->
+          <tr class="wk-alt">
+            <td class="week" rowspan="2">Week 14 · LLMs and Conclusion</td>
+            <td class="num">21</td>
+            <td>Generative AI</td>
+            <td><a href="https://docs.google.com/presentation/d/1en284_-Hy7ZM0BqoPaAsmoxwcwaQU8hVs0sSWiSoI6w/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td><a href="https://data6.org/notes/21-genai/" target="_blank" rel="noopener noreferrer">Notes</a></td>
+            <td rowspan="2">
+              <span class="muted">Lab 14 · Final Project Working Time (in class)</span><br>
+              Final Project Part A:
+              <a href="./lab/index.html?path=project/project_final/project_final_partA.ipynb">Coding</a> ·
+              <a href="https://docs.google.com/document/d/11fLAJmCwJT55pWUVhHQQ2YXkPtPcGrH7Bmn0DBWM85M/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Written</a><br>
+              Final Project Part B:
+              <a href="./lab/index.html?path=project/project_final/project_final_partB.ipynb">Coding</a> ·
+              <a href="https://docs.google.com/document/d/1xT-5wWedzn2U85U3GpnE40SFskxX-hNzwOGc67Asw8o/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Written</a><br>
+              Discussion 14:
+              <a href="https://drive.google.com/file/d/1v2Ujm9RLihpf15awUehqM2UBIpFTz-Bw/view?usp=sharing" target="_blank" rel="noopener noreferrer">Worksheet</a>
+            </td>
+          </tr>
+          <tr class="wk-alt">
+            <td class="num">22</td>
+            <td>Conclusion</td>
+            <td><a href="https://docs.google.com/presentation/d/1fb3etiM-x4LqrSBdWulnfj7a0wBeVjT6NdYg2T1t6PE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a></td>
+            <td class="muted">—</td>
+            <td class="muted">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site">
+    Schedule derived from the Data 6 Canvas course modules. Slides, worksheets, and notes open externally;
+    notebooks open in JupyterLite. Your instructor's syllabus takes precedence.
+    Source: <a href="https://github.com/dubois-ctds/data6-xeus-lite">github.com/dubois-ctds/data6-xeus-lite</a>.
+  </footer>
+</body>
+</html>
